@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">LegalAidChatbot</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="content_desc_send_message">Send Message</string>
+    <string name="content_desc_emergency_sos">Emergency SOS</string>
+</resources>

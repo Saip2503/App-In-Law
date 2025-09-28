@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.legalaidchatbot.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home">
+        
+        <action
+            android:id="@+id/action_homeFragment_to_chatFragment" 
+            app:destination="@id/chat_fragment_dest" /> 
+        <action
+            android:id="@+id/action_homeFragment_to_resourcesFragment" 
+            app:destination="@id/navigation_resources" /> 
+    </fragment>
+
+    <fragment 
+        android:id="@+id/chat_fragment_dest" 
+        android:name="com.example.legalaidchatbot.ChatFragment" 
+        android:label="Chat"
+        tools:layout="@layout/fragment_chat" /> 
+
+    <fragment
+        android:id="@+id/navigation_resources" 
+        android:name="com.example.legalaidchatbot.ui.resources.ResourcesFragment"
+        android:label="Resources" 
+        tools:layout="@layout/fragment_resources" />
+
+<!--    <fragment-->
+<!--        android:id="@+id/navigation_notifications"-->
+<!--        android:name="com.example.legalaidchatbot.ui.notifications.NotificationsFragment"-->
+<!--        android:label="@string/title_notifications"-->
+<!--        tools:layout="@layout/item_message_user" />-->
+</navigation>

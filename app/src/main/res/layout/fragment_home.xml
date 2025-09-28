@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".HomeFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="80dp">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="16dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_home_banner" />
+
+            <TextView
+                android:id="@+id/tv_welcome_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="16dp"
+                android:text="Welcome, Sarah"
+                android:textColor="@android:color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_start_chat"
+            style="@style/CustomCardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                style="@style/ActionCardLayout"
+                android:padding="16dp">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_chat"
+                    app:tint="#6C63FF" /> 
+                <!-- Added layout_width & layout_height, changed android:tint to app:tint -->
+                <LinearLayout style="@style/TextContentLayout">
+                    <TextView style="@style/CardTitle" android:text="Start Chat" />
+                    <TextView style="@style/CardSubtitle" android:text="Connect with a legal aid expert" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_access_resources"
+            style="@style/CustomCardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp">
+            <LinearLayout style="@style/ActionCardLayout"
+                android:padding="16dp">
+                <ImageView 
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_resources_placeholder"
+                    app:tint="#6C63FF"/>
+                <!-- Placeholder -->
+                <LinearLayout style="@style/TextContentLayout">
+                    <TextView style="@style/CardTitle" android:text="Access Key Resources" />
+                    <TextView style="@style/CardSubtitle" android:text="Important information and support" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_find_institutions"
+            style="@style/CustomCardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp">
+            <LinearLayout style="@style/ActionCardLayout"
+                android:padding="16dp">
+                <ImageView 
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_institutions_placeholder"
+                    app:tint="#6C63FF"/>
+                <!-- Placeholder -->
+                <LinearLayout style="@style/TextContentLayout">
+                    <TextView style="@style/CardTitle" android:text="Find Local Institutions" />
+                    <TextView style="@style/CardSubtitle" android:text="Locate shelters and legal aid" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_emergency_sos"
+            style="@style/CustomCardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="#5E35B1">
+
+            <LinearLayout
+                style="@style/ActionCardLayout"
+                android:padding="16dp">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_siren"
+                    app:tint="@android:color/white" /> 
+                <!-- Added layout_width & layout_height, changed android:tint to app:tint -->
+                <LinearLayout style="@style/TextContentLayout">
+                    <TextView style="@style/CardTitleWhite" android:text="Emergency SOS" />
+                    <TextView style="@style/CardSubtitleWhite" android:text="Quick access to emergency services" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>

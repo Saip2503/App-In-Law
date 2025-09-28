@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme is in themes.xml -->
+
+    <!-- Card Styles for Home Screen -->
+    <style name="CustomCardStyle" parent="@style/Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="ActionCardLayout" >
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="TextContentLayout"  >
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">16dp</item>
+    </style>
+
+    <style name="CardTitle" parent="@style/Widget.AppCompat.TextView">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@android:color/black</item> <!-- Or your primary text color -->
+    </style>
+
+    <style name="CardSubtitle" parent="@style/Widget.AppCompat.TextView">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@android:color/darker_gray</item> <!-- Or your secondary text color -->
+    </style>
+
+    <style name="CardTitleWhite" parent="CardTitle">
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="CardSubtitleWhite" parent="CardSubtitle">
+        <item name="android:textColor">#E0E0E0</item> <!-- A lighter gray for white backgrounds -->
+    </style>
+
+
+        </resources>
