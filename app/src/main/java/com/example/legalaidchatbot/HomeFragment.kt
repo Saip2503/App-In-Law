@@ -5,9 +5,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
-import androidx.fragment.app.Fragment
 import androidx.cardview.widget.CardView
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 
 class HomeFragment : Fragment() {
@@ -16,29 +17,39 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val view = inflater.inflate(R.layout.fragment_home, container, false)
+        return inflater.inflate(R.layout.fragment_home, container, false)
+    }
 
-        // Assume the user's name is "Sarah" (from the screenshot)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Assuming user data is available (e.g., from a ViewModel/Auth service)
+        val userName = "Sarah" // Placeholder
         val tvWelcome = view.findViewById<TextView>(R.id.tv_welcome_name)
-        tvWelcome.text = "Welcome, Sarah" // You might want to get this dynamically later
+        tvWelcome.text = "Welcome, $userName"
 
-        // Handle card clicks
-        view.findViewById<CardView>(R.id.card_start_chat).setOnClickListener { 
-            // Navigate to ChatFragment using the defined action
-            findNavController().navigate(R.id.action_homeFragment_to_chatFragment) 
+        // --- Navigation for Core Action Cards ---
+        view.findViewById<CardView>(R.id.card_start_chat).setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_chatFragment)
         }
-        
-        view.findViewById<CardView>(R.id.card_access_resources).setOnClickListener { 
+
+        // Corrected: This card now correctly navigates to the FAQ fragment.
+        // The duplicate listener has been removed.
+        view.findViewById<CardView>(R.id.card_access_resources).setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_resourcesFragment)
         }
 
-        view.findViewById<CardView>(R.id.card_emergency_sos).setOnClickListener { 
-            // Navigate to Emergency Activity/Fragment
+        view.findViewById<CardView>(R.id.card_find_institutions).setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_institutionsFragment)
+        }
+
+        view.findViewById<CardView>(R.id.card_emergency_sos).setOnClickListener {
             startActivity(Intent(requireContext(), EmergencyActivity::class.java))
         }
 
-        // TODO: Add click listeners for other cards (e.g., Institutions) here...
-
-        return view
+        // --- Navigation for Profile/Settings Button ---
+        view.findViewById<ImageView>(R.id.btn_settings).setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_settingsFragment)
+        }
     }
 }

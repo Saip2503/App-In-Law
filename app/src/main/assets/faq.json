@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What are my rights if I face domestic violence?",
+    "answer": "You have the right to protection orders, safe residence, and financial support under the Protection of Women from Domestic Violence Act (PWDVA)."
+  },
+  {
+    "question": "How do I file a police complaint (FIR)?",
+    "answer": "You can file a First Information Report (FIR) by visiting your nearest police station, providing a written or verbal statement, and insisting on receiving a copy of the registered FIR."
+  },
+  {
+    "question": "Is the chat confidential?",
+    "answer": "Yes, all conversations are strictly confidential and are not stored with personally identifiable information. Your chat history is saved locally on your device only."
+  },
+  {
+    "question": "Can I get help in languages other than English?",
+    "answer": "Yes, our system automatically detects non-English queries (like Hindi or Marathi) and routes them to a multilingual model for appropriate support."
+  },
+  {
+    "question": "What happens if I use the Emergency SOS button?",
+    "answer": "The SOS button opens your phone's dialer with the local emergency number (e.g., 112) pre-filled, allowing for quick action. You must confirm the call yourself."
+  }
+]

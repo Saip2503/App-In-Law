@@ -1,8 +1,29 @@
 <resources>
+    <!-- App-wide -->
     <string name="app_name">LegalAidChatbot</string>
+
+    <!-- Bottom Navigation -->
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
+
+    <!-- Content Descriptions -->
     <string name="content_desc_send_message">Send Message</string>
     <string name="content_desc_emergency_sos">Emergency SOS</string>
+    <string name="content_desc_app_logo">Safe Harbor app logo</string>
+    <string name="content_desc_google_logo">Sign in with Google</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_welcome_title">Welcome</string>
+    <string name="auth_welcome_subtitle">Your secure space for support.</string>
+    <string name="auth_hint_email">Email Address</string>
+    <string name="auth_hint_password">Password</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_login_button">Log In</string>
+    <string name="auth_signup_button">Sign Up</string>
+    <string name="auth_divider_text">Or continue with</string>
+    <string name="auth_google_button_text">Sign in with Google</string>
+    <string name="auth_anonymous_signin">Sign In Anonymously</string>
+    <string name="auth_anonymous_subtitle">For immediate, private assistance.</string>
+    <string name="google_maps_key" translatable="false">AIzaSyCm6kkZQVcOhYUUE_rDOtieVtCxrtPT5RM</string>
 </resources>

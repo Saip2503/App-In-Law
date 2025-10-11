@@ -37,6 +37,10 @@ class ChatFragment : Fragment() {
     private lateinit var chatAdapter: ChatAdapter
     private val messages = mutableListOf<Message>()
 
+    private lateinit var prefsManager: SharedPreferencesManager
+    private lateinit var faqRepository: FAQRepository
+    private lateinit var faqData: List<FaqItem>
+
     private val client: OkHttpClient
     init {
         val logging = HttpLoggingInterceptor().apply {
@@ -48,9 +52,18 @@ class ChatFragment : Fragment() {
     }
 
     private val gson = Gson()
-    private val apiBaseUrl = "https://sp2503-ai-legalaid-chatbot-server.hf.space"
-    private val apiEndpoint = "/get-solution"
-    private val fullUrl = "$apiBaseUrl$apiEndpoint"
+
+    private val legalAidUrl = "https://sp2503-ai-legalaid-chatbot-server.hf.space/get-solution"
+    private val murilNonEnglishUrl = "https://sp2503-muril-model.hf.space/get-answer"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        prefsManager = SharedPreferencesManager(requireContext())
+        faqRepository = FAQRepository(requireContext())
+
+        messages.addAll(prefsManager.getChatHistory())
+        faqData = faqRepository.loadFaqData()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -58,6 +71,11 @@ class ChatFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         return inflater.inflate(R.layout.fragment_chat, container, false)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        prefsManager.saveChatHistory(messages)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -69,23 +87,20 @@ class ChatFragment : Fragment() {
         sendButton = view.findViewById(R.id.send_button)
         sosFab = view.findViewById(R.id.sos_fab)
 
-        // Toolbar setup
         (requireActivity() as AppCompatActivity).setSupportActionBar(toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        (requireActivity() as AppCompatActivity).supportActionBar?.setDisplayShowHomeEnabled(true)
-        // It's good practice to set this if the fragment will handle menu items, though not strictly needed for just a back arrow
-        // setHasOptionsMenu(true) 
         toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
 
         chatAdapter = ChatAdapter(messages)
         chatRecyclerView.adapter = chatAdapter
-        chatRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        chatRecyclerView.layoutManager = LinearLayoutManager(requireContext()).apply {
+            stackFromEnd = true
+        }
 
-        // Initial welcome message from the bot
-        if (messages.isEmpty()) { // Add welcome message only if not already present (e.g. on config change)
-            addMessage(Message("Hello! I am your legal aid chatbot. I can provide general legal information for women's safety. How can I help you?", false))
+        if (messages.isEmpty()) {
+            addMessage(Message("Hello! I am your legal aid chatbot. Ask in English or other regional languages.", false))
         }
 
         sendButton.setOnClickListener {
@@ -93,13 +108,15 @@ class ChatFragment : Fragment() {
             if (query.isNotEmpty()) {
                 addMessage(Message(query, true))
                 messageEditText.text.clear()
-                getChatbotResponse(query)
+                // Add a "typing" indicator for immediate user feedback
+                addMessage(Message("🤖 Typing...", false))
+                routeAndAnswerQuery(query)
             }
         }
 
         sosFab.setOnClickListener {
             val intent = Intent(Intent.ACTION_DIAL).apply {
-                data = android.net.Uri.parse("tel:112") // Emergency number
+                data = android.net.Uri.parse("tel:112")
             }
             startActivity(intent)
         }
@@ -107,43 +124,99 @@ class ChatFragment : Fragment() {
 
     private fun addMessage(message: Message) {
         messages.add(message)
-        if (::chatAdapter.isInitialized) { // Ensure adapter is initialized
+        if (::chatAdapter.isInitialized) {
             chatAdapter.notifyItemInserted(messages.size - 1)
             chatRecyclerView.scrollToPosition(messages.size - 1)
         }
     }
 
-    private fun getChatbotResponse(query: String) {
-        CoroutineScope(Dispatchers.IO).launch {
-            val json = gson.toJson(mapOf("question" to query))
-            val body = json.toRequestBody("application/json; charset=utf-8".toMediaType())
-            val request = Request.Builder().url(fullUrl).post(body).build()
+    /**
+     * Helper function to remove the "Typing..." indicator before showing the real response.
+     */
+    private fun removeTypingIndicator() {
+        if (messages.isNotEmpty() && messages.last().text == "🤖 Typing...") {
+            val lastIndex = messages.size - 1
+            messages.removeAt(lastIndex)
+            if (::chatAdapter.isInitialized) {
+                chatAdapter.notifyItemRemoved(lastIndex)
+            }
+        }
+    }
 
-            try {
-                client.newCall(request).execute().use { response ->
-                    val responseBody = response.body?.string()
-                    withContext(Dispatchers.Main) {
-                        if (response.isSuccessful && responseBody != null) {
-                            try {
-                                val parsedResponse = gson.fromJson(responseBody, Map::class.java)
-                                val solution = parsedResponse["solution"] as String?
-                                if (solution != null) {
-                                    addMessage(Message(solution, false))
-                                } else {
-                                    addMessage(Message("Error: No solution found in the server response.", false))
-                                }
-                            } catch (e: Exception) {
-                                addMessage(Message("Error parsing server response: ${e.message}", false))
+    private fun checkFaqResponse(query: String): String? {
+        val normalizedQuery = query.lowercase()
+        if (normalizedQuery.split(" ").size < 3) return null
+
+        return faqData.find {
+            it.question.lowercase().contains(normalizedQuery) || normalizedQuery.contains(it.question.lowercase().split("?").first())
+        }?.answer
+    }
+
+    private fun routeAndAnswerQuery(query: String) {
+        CoroutineScope(Dispatchers.IO).launch {
+            val faqAnswer = checkFaqResponse(query)
+            if (faqAnswer != null) {
+                withContext(Dispatchers.Main) {
+                    removeTypingIndicator() // Remove "Typing..."
+                    addMessage(Message("🤖 (FAQ): $faqAnswer", false))
+                }
+                return@launch
+            }
+
+            val isEnglish = isLikelyEnglish(query)
+            val (targetUrl, langCode, modelName) = if (isEnglish) {
+                Triple(legalAidUrl, null, "English Legal Aid")
+            } else {
+                withContext(Dispatchers.Main) {
+                    removeTypingIndicator() // Remove "Typing..."
+                    addMessage(Message("...Routing non-English query to MURIL Multilingual.", false))
+                }
+                Triple(murilNonEnglishUrl, "hi", "MURIL Multilingual")
+            }
+
+            getAnswerFromTarget(query, targetUrl, langCode, modelName)
+        }
+    }
+
+    private fun isLikelyEnglish(query: String): Boolean {
+        val nonEnglishPattern = Regex("[\\u0900-\\u097F]")
+        return !query.contains(nonEnglishPattern)
+    }
+
+    private suspend fun getAnswerFromTarget(query: String, url: String, langCode: String?, modelName: String) {
+        val payloadMap = mutableMapOf("question" to query)
+        langCode?.let { payloadMap["lang"] = it }
+
+        val json = gson.toJson(payloadMap)
+        val body = json.toRequestBody("application/json; charset=utf-8".toMediaType())
+        val request = Request.Builder().url(url).post(body).build()
+
+        try {
+            client.newCall(request).execute().use { response ->
+                val responseBody = response.body?.string()
+                withContext(Dispatchers.Main) {
+                    removeTypingIndicator() // Always remove indicator before adding final message
+                    if (response.isSuccessful && responseBody != null) {
+                        try {
+                            val parsedResponse = gson.fromJson(responseBody, Map::class.java)
+                            val solution = parsedResponse["solution"] as? String ?: parsedResponse["answer"] as? String
+                            if (solution != null) {
+                                addMessage(Message(solution, false))
+                            } else {
+                                addMessage(Message("Error: No answer key found in $modelName response.", false))
                             }
-                        } else {
-                            addMessage(Message("Error: Server returned code ${response.code}", false))
+                        } catch (e: Exception) {
+                            addMessage(Message("Error parsing $modelName response: ${e.message}", false))
                         }
+                    } else {
+                        addMessage(Message("Error: Server returned code ${response.code} from $modelName.", false))
                     }
                 }
-            } catch (e: IOException) {
-                withContext(Dispatchers.Main) {
-                    addMessage(Message("Error: Failed to connect to the server. Check your network or server status.", false))
-                }
+            }
+        } catch (e: IOException) {
+            withContext(Dispatchers.Main) {
+                removeTypingIndicator() // Also remove on network failure
+                addMessage(Message("Error: Failed to connect to $modelName server ($url).", false))
             }
         }
     }

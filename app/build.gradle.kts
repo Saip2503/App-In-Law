@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -17,9 +18,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildFeatures { // <--- ADD THIS
+    buildFeatures {
         dataBinding = true
-    }              // <--- ADD THIS
+    }
 
     buildTypes {
         release {
@@ -61,6 +62,15 @@ dependencies {
     implementation("com.google.code.gson:gson:2.10.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
+
+    // Firebase - I AM ADDING THESE
+    implementation(platform("com.google.firebase:firebase-bom:33.1.1"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation(libs.play.services.maps)
+    implementation(libs.play.services.location)
+    implementation(libs.places)
+    implementation("com.google.maps.android:maps-utils-ktx:3.4.0") // Added for SphericalUtil
 
     // Test dependencies (retained)
     testImplementation(libs.junit) // Assuming libs.junit is defined in your libs.versions.toml

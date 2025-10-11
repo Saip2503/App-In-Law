@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Default App Colors -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -7,5 +8,31 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="alert_banner_background_red">#FFCC0000</color> <!-- Added this red color -->
+
+    <!-- Auth Screen Brand Colors -->
+    <color name="brand_primary">#6C63FF</color>
+    <color name="brand_primary_light">#E6E0FF</color>
+    <color name="text_secondary">#FF666666</color>
+
+    <!-- Alert Banner -->
+    <color name="alert_banner_background_red">#FFCC0000</color>
+
+    <!-- Home Fragment Specific Colors (Moved from fragment_home.xml) -->
+    <color name="primary_purple">#6C63FF</color>
+    <color name="dark_purple">#5E35B1</color>
+    <color name="light_bg">#F5F5F5</color>
+
+    <color name="text_light">#7B6FF2</color>
+
+    <!-- Primary brand colors -->
+    <color name="primary_dark_purple">#5E35B1</color>
+
+    <!-- Text colors -->
+    <color name="text_dark">#212121</color>
+    <color name="text_subtitle">#757575</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Other UI colors -->
+    <color name="icon_tint">#6C63FF</color>
+    <color name="background_light_gray">#F5F5F5</color>
 </resources>

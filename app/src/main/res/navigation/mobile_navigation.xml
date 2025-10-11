@@ -5,35 +5,80 @@
     android:id="@+id/mobile_navigation"
     app:startDestination="@id/navigation_home">
 
+    <!-- Home Fragment (Start Destination) -->
     <fragment
         android:id="@+id/navigation_home"
         android:name="com.example.legalaidchatbot.HomeFragment"
         android:label="@string/title_home"
         tools:layout="@layout/fragment_home">
-        
+
+        <!-- Actions from Home -->
         <action
-            android:id="@+id/action_homeFragment_to_chatFragment" 
-            app:destination="@id/chat_fragment_dest" /> 
+            android:id="@+id/action_homeFragment_to_chatFragment"
+            app:destination="@id/chat_fragment_dest" />
         <action
-            android:id="@+id/action_homeFragment_to_resourcesFragment" 
-            app:destination="@id/navigation_resources" /> 
+            android:id="@+id/action_homeFragment_to_resourcesFragment"
+            app:destination="@id/navigation_resources" />
+        <action
+            android:id="@+id/action_homeFragment_to_institutionsFragment"
+            app:destination="@id/institutionsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_settingsFragment"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_faqFragment"
+            app:destination="@id/faqFragment" />
+
     </fragment>
 
-    <fragment 
-        android:id="@+id/chat_fragment_dest" 
-        android:name="com.example.legalaidchatbot.ChatFragment" 
-        android:label="Chat"
-        tools:layout="@layout/fragment_chat" /> 
-
+    <!-- Chat Fragment -->
     <fragment
-        android:id="@+id/navigation_resources" 
+        android:id="@+id/chat_fragment_dest"
+        android:name="com.example.legalaidchatbot.ChatFragment"
+        android:label="Chat"
+        tools:layout="@layout/fragment_chat" />
+
+    <!-- Resources Fragment -->
+    <fragment
+        android:id="@+id/navigation_resources"
         android:name="com.example.legalaidchatbot.ui.resources.ResourcesFragment"
-        android:label="Resources" 
+        android:label="Resources"
         tools:layout="@layout/fragment_resources" />
 
-<!--    <fragment-->
-<!--        android:id="@+id/navigation_notifications"-->
-<!--        android:name="com.example.legalaidchatbot.ui.notifications.NotificationsFragment"-->
-<!--        android:label="@string/title_notifications"-->
-<!--        tools:layout="@layout/item_message_user" />-->
+    <!-- Institutions Fragment (Path Corrected) -->
+    <fragment
+        android:id="@+id/institutionsFragment"
+        android:name="com.example.legalaidchatbot.ui.institutions.InstitutionsFragment"
+        android:label="Find Institutions"
+        tools:layout="@layout/fragment_institutions" />
+
+    <!-- Settings/Profile Fragment -->
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.legalaidchatbot.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings">
+        
+        <action
+            android:id="@+id/action_settingsFragment_to_faqFragment"
+            app:destination="@id/faqFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_savedChatsFragment"
+            app:destination="@id/savedChatsFragment" />
+    </fragment>
+
+    <!-- FAQ Fragment -->
+    <fragment
+        android:id="@+id/faqFragment"
+        android:name="com.example.legalaidchatbot.FaqFragment"
+        android:label="FAQ"
+        tools:layout="@layout/fragment_faq" />
+
+    <!-- Saved Chats Fragment -->
+    <fragment
+        android:id="@+id/savedChatsFragment"
+        android:name="com.example.legalaidchatbot.SavedChatsFragment"
+        android:label="Saved Chats"
+        tools:layout="@layout/fragment_saved_chats" />
+
 </navigation>
