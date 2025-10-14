@@ -23,8 +23,8 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Assuming user data is available (e.g., from a ViewModel/Auth service)
-        val userName = "Sarah" // Placeholder
+        // Use the UserManager to get the user's display name
+        val userName = UserManager.getUserDisplayName()
         val tvWelcome = view.findViewById<TextView>(R.id.tv_welcome_name)
         tvWelcome.text = "Welcome, $userName"
 
@@ -33,8 +33,6 @@ class HomeFragment : Fragment() {
             findNavController().navigate(R.id.action_homeFragment_to_chatFragment)
         }
 
-        // Corrected: This card now correctly navigates to the FAQ fragment.
-        // The duplicate listener has been removed.
         view.findViewById<CardView>(R.id.card_access_resources).setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_resourcesFragment)
         }
