@@ -17,16 +17,7 @@ class MainActivity : AppCompatActivity() {
         // The NavHostFragment in activity_main.xml handles displaying the HomeFragment.
     }
 
-    /**
-     * Initializes the Supabase client using the SupabaseManager singleton.
-     * The required URL and Key are pulled from the app's BuildConfig fields.
-     */
 
-
-    /**
-     * Initializes the Google Places SDK.
-     * This check ensures it only runs once.
-     */
     private fun initializePlaces() {
         val apiKey = getString(R.string.google_maps_key)
         if (!Places.isInitialized()) {

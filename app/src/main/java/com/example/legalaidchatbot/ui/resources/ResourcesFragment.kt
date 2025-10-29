@@ -3,6 +3,7 @@ package com.example.legalaidchatbot.ui.resources
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,9 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.legalaidchatbot.R
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import java.io.InputStreamReader
 import java.util.Locale
 
 class ResourcesFragment : Fragment() {
@@ -21,36 +25,8 @@ class ResourcesFragment : Fragment() {
     private lateinit var toolbar: Toolbar
     private lateinit var resourcesRecyclerView: RecyclerView
     private lateinit var resourcesAdapter: ResourcesAdapter
-    private lateinit var searchView: SearchView // Add a reference for the SearchView
-
-    // Keep the original, full list of articles
-    private val allArticles = listOf(
-        ResourceArticle(
-            title = "The Protection of Women from Domestic Violence Act, 2005",
-            description = "Official government PDF outlining the full act, your rights, and protection orders.",
-            url = "https://legislative.gov.in/sites/default/files/A2005-43.pdf"
-        ),
-        ResourceArticle(
-            title = "Cybercrime: A Handbook for Policymakers",
-            description = "A UN guide covering cyber harassment, online threats, and digital safety.",
-            url = "https://www.unodc.org/documents/e4j/Cybercrime/Cybercrime_Handbook_for_Policymakers.pdf"
-        ),
-        ResourceArticle(
-            title = "Filing an FIR: Your Rights",
-            description = "A guide from the Commonwealth Human Rights Initiative on the process of filing a First Information Report.",
-            url = "https://www.humanrightsinitiative.org/publications/police/fir.pdf"
-        ),
-        ResourceArticle(
-            title = "Property Rights of Women in India",
-            description = "An overview from the National Commission for Women on property and inheritance rights.",
-            url = "http://ncw.nic.in/important-links/property-rights-women"
-        ),
-        ResourceArticle(
-            title = "Child Custody in India: All You Need to Know",
-            description = "A detailed article explaining the types of custody and the laws governing them.",
-            url = "https://www.legalserviceindia.com/legal/article-72-child-custody-in-india.html"
-        )
-    )
+    private lateinit var searchView: SearchView
+    private var allArticles: List<ResourceArticle> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -63,7 +39,10 @@ class ResourcesFragment : Fragment() {
 
         toolbar = view.findViewById(R.id.toolbar_resources)
         resourcesRecyclerView = view.findViewById(R.id.recycler_view_resources)
-        searchView = view.findViewById(R.id.search_view_resources) // Initialize the SearchView
+        searchView = view.findViewById(R.id.search_view_resources)
+
+        // Load articles from JSON
+        allArticles = loadArticlesFromJson()
 
         // Setup toolbar
         (requireActivity() as AppCompatActivity).setSupportActionBar(toolbar)
@@ -82,15 +61,31 @@ class ResourcesFragment : Fragment() {
         setupSearch()
     }
 
+    private fun loadArticlesFromJson(): List<ResourceArticle> {
+        try {
+            // Open the resource stream for the JSON file in res/raw
+            val inputStream = requireContext().resources.openRawResource(R.raw.resource_articles)
+            val reader = InputStreamReader(inputStream)
+
+            // Define the type of the list we expect from JSON
+            val articleListType = object : TypeToken<List<ResourceArticle>>() {}.type
+
+            // Use Gson to parse the JSON into a list of ResourceArticle objects
+            return Gson().fromJson(reader, articleListType)
+        } catch (e: Exception) {
+            // Log an error if the file can't be read or parsed
+            Log.e("ResourcesFragment", "Error reading or parsing resource_articles.json", e)
+            return emptyList() // Return an empty list on failure
+        }
+    }
+
     private fun setupSearch() {
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            // This method is called when the user hits "enter" or the search button.
             override fun onQueryTextSubmit(query: String?): Boolean {
                 filter(query)
                 return true
             }
 
-            // This method is called every time the text in the search bar changes.
             override fun onQueryTextChange(newText: String?): Boolean {
                 filter(newText)
                 return true
@@ -100,22 +95,17 @@ class ResourcesFragment : Fragment() {
 
     private fun filter(text: String?) {
         val filteredList = mutableListOf<ResourceArticle>()
-
-        // If the search text is empty, show all articles
         if (text.isNullOrBlank()) {
             filteredList.addAll(allArticles)
         } else {
-            // Otherwise, filter the list
             val query = text.lowercase(Locale.getDefault())
             for (article in allArticles) {
-                // Check if the title or description contains the search query
                 if (article.title.lowercase(Locale.getDefault()).contains(query) ||
                     article.description.lowercase(Locale.getDefault()).contains(query)) {
                     filteredList.add(article)
                 }
             }
         }
-        // Update the adapter with the new, filtered list
         resourcesAdapter.filterList(filteredList)
     }
 }

@@ -1,22 +1,123 @@
-[
-  {
-    "question": "What are my rights if I face domestic violence?",
-    "answer": "You have the right to protection orders, safe residence, and financial support under the Protection of Women from Domestic Violence Act (PWDVA)."
-  },
-  {
-    "question": "How do I file a police complaint (FIR)?",
-    "answer": "You can file a First Information Report (FIR) by visiting your nearest police station, providing a written or verbal statement, and insisting on receiving a copy of the registered FIR."
-  },
-  {
-    "question": "Is the chat confidential?",
-    "answer": "Yes, all conversations are strictly confidential and are not stored with personally identifiable information. Your chat history is saved locally on your device only."
-  },
-  {
-    "question": "Can I get help in languages other than English?",
-    "answer": "Yes, our system automatically detects non-English queries (like Hindi or Marathi) and routes them to a multilingual model for appropriate support."
-  },
-  {
-    "question": "What happens if I use the Emergency SOS button?",
-    "answer": "The SOS button opens your phone's dialer with the local emergency number (e.g., 112) pre-filled, allowing for quick action. You must confirm the call yourself."
-  }
-]
+ [
+    {
+      "question": "What should I do immediately if I face domestic violence?",
+      "answer": "Call the Women Helpline at 1091 or the Police at 112. You can also contact the National Commission for Women (NCW) or file a complaint under the Protection of Women from Domestic Violence Act, 2005."
+    },
+    {
+      "question": "How can I file a police complaint if I feel unsafe at home or work?",
+      "answer": "You can call 112 (national emergency number) or visit the nearest police station. You may also file an FIR online in some states or use the Women Helpline 181 for immediate help."
+    },
+    {
+      "question": "Can I file an FIR online if I am being harassed?",
+      "answer": "Yes. Many state police websites offer online FIR registration for cyber harassment, stalking, or physical abuse cases. Ensure you provide accurate details and keep a copy of the acknowledgment."
+    },
+    {
+      "question": "What should I do if someone is stalking or blackmailing me online?",
+      "answer": "Take screenshots as proof, block the offender, and report the incident to the Cyber Crime portal (www.cybercrime.gov.in). You can also contact 1930 (cybercrime helpline)."
+    },
+    {
+      "question": "Can I get police protection if I fear physical harm?",
+      "answer": "Yes. You can request immediate police protection by filing a written complaint or calling 112. Courts can also issue protection orders under domestic violence or harassment laws."
+    },
+    {
+      "question": "How can I get help if I’m being forced into marriage?",
+      "answer": "Call 181 (Women Helpline) or 1098 (Childline if under 18). You can approach the nearest police station or Women’s Commission to prevent the marriage and seek legal protection."
+    },
+    {
+      "question": "What are my rights if I face sexual harassment at workplace?",
+      "answer": "You can file a complaint with the Internal Complaints Committee (ICC) at your workplace within 3 months of the incident under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013."
+    },
+    {
+      "question": "What can I do if my husband or in-laws demand dowry?",
+      "answer": "Dowry is illegal under the Dowry Prohibition Act, 1961. You can file a complaint at the police station or with the District Dowry Prohibition Officer. Keep evidence like messages or witnesses if possible."
+    },
+    {
+      "question": "Can I stay in my matrimonial home after filing a domestic violence case?",
+      "answer": "Yes. Under the Protection of Women from Domestic Violence Act, 2005, you have the right to reside in your shared household even if you are not the owner."
+    },
+    {
+      "question": "What legal help can I get if I can’t afford a lawyer?",
+      "answer": "You can approach the District Legal Services Authority (DLSA) for free legal aid. They can assign you a lawyer for family, criminal, or civil cases."
+    },
+    {
+      "question": "What if police refuse to register my FIR?",
+      "answer": "You can send your written complaint to the Superintendent of Police under Section 154(3) of the CrPC, or file a complaint directly with a magistrate under Section 156(3) CrPC."
+    },
+    {
+      "question": "Can I get a restraining order against someone harassing me?",
+      "answer": "Yes. You can apply for a protection or restraining order under the Domestic Violence Act or relevant criminal laws. The court can prohibit the person from contacting or approaching you."
+    },
+    {
+      "question": "What steps can I take if my partner shares my private photos without consent?",
+      "answer": "Immediately report to the Cyber Crime portal (www.cybercrime.gov.in) and lodge an FIR under Sections 354C, 509, or 67A of the IPC and IT Act. Do not delete evidence."
+    },
+    {
+      "question": "Can I get emergency shelter if I leave an abusive home?",
+      "answer": "Yes. Many NGOs and government-run One Stop Centres provide safe accommodation, medical aid, and counseling for women in distress. You can reach them via 181 helpline."
+    },
+    {
+      "question": "Can I file for divorce on grounds of cruelty or abuse?",
+      "answer": "Yes. Cruelty—physical or mental—is a valid ground for divorce under Indian personal laws. You can also seek maintenance, custody, and residence orders simultaneously."
+    },
+    {
+      "question": "Do I have a right to child custody after separation?",
+      "answer": "Yes. Courts decide custody based on the child’s best interest. Mothers often get custody of young children, while fathers may get visitation rights."
+    },
+    {
+      "question": "How can I protect my salary or income from an abusive spouse?",
+      "answer": "Your earnings are legally yours. If your spouse forcibly takes or withholds your salary, it can constitute economic abuse under the Domestic Violence Act."
+    },
+    {
+      "question": "Can I refuse medical treatment or choose my own doctor?",
+      "answer": "Yes. Every adult woman has the right to informed medical consent. No one—including family—can force or deny you medical treatment without your approval."
+    },
+    {
+      "question": "Can I file a case if my employer fires me for being pregnant?",
+      "answer": "Yes. Terminating employment due to pregnancy violates the Maternity Benefit Act, 1961. You can file a complaint with the Labour Commissioner or approach the Labour Court."
+    },
+    {
+      "question": "What are my inheritance rights as a daughter?",
+      "answer": "Under the Hindu Succession (Amendment) Act, 2005, daughters have equal rights to ancestral property as sons, whether married or unmarried."
+    },
+    {
+      "question": "Can I seek maintenance during divorce proceedings?",
+      "answer": "Yes. Under Section 125 CrPC and personal laws, you can seek interim and permanent maintenance if you lack independent income."
+    },
+    {
+      "question": "What can I do if I am sexually assaulted?",
+      "answer": "Go to the nearest hospital for a medical examination (you have the right to a female doctor). Then file an FIR under Section 376 IPC. Police must record your statement before a female officer."
+    },
+    {
+      "question": "Can I request a female police officer for my case?",
+      "answer": "Yes. Women have the right to be questioned or examined only by a female police officer, especially in cases involving sexual offences."
+    },
+    {
+      "question": "Can police arrest me at night?",
+      "answer": "No. Women cannot be arrested after sunset or before sunrise, except in exceptional cases with a written order from a magistrate and presence of a female officer."
+    },
+    {
+      "question": "Can I travel abroad with my child after divorce?",
+      "answer": "You may need court permission if custody is shared. Courts usually allow it if it’s in the child’s best interest and the other parent is informed."
+    },
+    {
+      "question": "What are my rights if I’m living with a partner (live-in relationship)?",
+      "answer": "Women in live-in relationships are protected under the Domestic Violence Act. You can seek protection, maintenance, and residence rights similar to married women."
+    },
+    {
+      "question": "Can I file a complaint anonymously?",
+      "answer": "Yes, for sensitive cases like sexual harassment, cybercrime, or trafficking, anonymous or confidential complaints can be filed online or through NGOs."
+    },
+    {
+      "question": "What should I do if my landlord harasses me or invades my privacy?",
+      "answer": "You can lodge a police complaint for criminal intimidation, harassment, or trespassing. Tenancy laws and IPC provisions protect your right to privacy."
+    },
+    {
+      "question": "What legal support exists for acid attack survivors?",
+      "answer": "Acid attacks are punishable under Section 326A IPC. Survivors are entitled to free medical treatment, compensation, and rehabilitation under government schemes."
+    },
+    {
+      "question": "Where can I find verified emergency contacts for women’s legal aid?",
+      "answer": "You can contact 1091 (Women Helpline), 181 (All India Women Helpline), 1930 (Cyber Crime), 112 (Police), or visit www.ncw.nic.in for verified national contacts."
+    }
+  ]
+

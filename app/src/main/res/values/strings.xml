@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">LegalAidChatbot</string>
+    <string name="app_name">App-In-Law</string>
 
     <!-- Bottom Navigation -->
     <string name="title_home">Home</string>
@@ -26,4 +26,5 @@
     <string name="auth_anonymous_signin">Sign In Anonymously</string>
     <string name="auth_anonymous_subtitle">For immediate, private assistance.</string>
     <string name="google_maps_key" translatable="false">AIzaSyCm6kkZQVcOhYUUE_rDOtieVtCxrtPT5RM</string>
+    <string name="app_in_law">App-In-Law</string>
 </resources>
